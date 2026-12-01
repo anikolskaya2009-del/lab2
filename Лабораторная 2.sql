@@ -17,7 +17,7 @@ SELECT
     Laboratories.Number_of_work,
     Laboratories.Has_project_equipment,
     Departments.Department_name
-INTO Variant20
+INTO lab_report
 FROM Laboratories
 INNER JOIN Departments
     ON Laboratories.Department_id = Departments.Department_id
