@@ -9,15 +9,20 @@ FROM laboratorie l
 JOIN departments d ON l.department_id = d.id
 WHERE d.graduating_department = TRUE;
 -- Задание 3. Создать таблицу, содержащую данные 1 запроса с указанием кафедр, к которым относятся лаборатории, и данных из таблицы «лаборатории».
--- Задание 3
 SELECT
-    l.*,
-    d.department_name
-FROM laboratorie l
-JOIN departments d
-    ON l.department_id = d.id
-WHERE l.laboratory_name ILIKE '%компьютер%'
-  AND (l.manager IS NULL OR TRIM(l.manager) = '');
+    Laboratories.Laboratory_id,
+    Laboratories.Laboratory_name,
+    Laboratories.Activity,
+    Laboratories.Manager,
+    Laboratories.Number_of_work,
+    Laboratories.Has_project_equipment,
+    Departments.Department_name
+INTO Variant20
+FROM Laboratories
+INNER JOIN Departments
+    ON Laboratories.Department_id = Departments.Department_id
+WHERE Laboratories.Activity ILIKE '%компьютер%'
+AND Laboratories.Manager IS NULL;
 -- Задание 4. Добавить в созданную таблицу все лаборатории кафедр, названия которых начинаются на согласные буквы.
 INSERT INTO lab_report
 SELECT DISTINCT l.*, d.department_name
