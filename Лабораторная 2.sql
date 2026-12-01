@@ -48,7 +48,6 @@ WHERE project_equipment = TRUE;
 
 SELECT * FROM lab_report;
 -- Задание 6. Из созданной таблицы удалить все записи для лабораторий, находящихся на 2 этаже.
--- Задание 6. Удалить лаборатории второго этажа
 DELETE FROM lab_report
 WHERE LEFT(id::TEXT, 1) = '2';
 
